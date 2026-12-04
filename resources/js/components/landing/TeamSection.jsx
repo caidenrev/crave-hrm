@@ -67,13 +67,13 @@ export function TeamSection() {
           background: "linear-gradient(165deg, #3a78ff 0%, #1b4fe0 45%, #06163f 100%)",
         }}
       >
-        {/* Ambient Glow Orbs */}
-        <div className="absolute top-0 right-0 w-[440px] h-[440px] bg-sky-400/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[360px] h-[360px] bg-indigo-900/40 rounded-full blur-3xl pointer-events-none" />
+        {/* Ambient Glow Orbs (radial-gradient for low-end GPU performance) */}
+        <div className="absolute top-0 right-0 w-[440px] h-[440px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.22)_0%,transparent_70%)] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[360px] h-[360px] rounded-full bg-[radial-gradient(circle,rgba(49,46,129,0.4)_0%,transparent_70%)] pointer-events-none" />
 
         {/* Floating Pill Tabs */}
         <div
-          className="absolute z-30 top-5 sm:top-6 left-1/2 -translate-x-1/2 md:left-12 md:translate-x-0 flex items-center gap-1.5 p-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 shadow-lg"
+          className="absolute z-30 top-5 sm:top-6 left-1/2 -translate-x-1/2 md:left-12 md:translate-x-0 flex items-center gap-1.5 p-1.5 rounded-full bg-white/15 border border-white/20 shadow-lg"
           role="tablist"
           aria-label="Anggota tim"
         >

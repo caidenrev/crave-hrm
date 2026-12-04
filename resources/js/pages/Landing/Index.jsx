@@ -14,7 +14,6 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { usePwaStatus, promptPwaInstall } from "@/lib/pwa";
 import BlurText from "@/components/BlurText";
-import GradualBlur from "@/components/GradualBlur";
 import LandingNavbar from "@/components/LandingNavbar";
 import DashboardPreview from "@/components/DashboardPreview";
 import CraveServiceCards from "../../../../CraveCards/CraveServiceCards";
@@ -521,36 +520,6 @@ export default function Landing({ auth, stats = {} }) {
     <div className="min-h-screen bg-[oklch(0.98_0.006_250)] text-[oklch(0.22_0.03_258)] font-[Plus_Jakarta_Sans,sans-serif] antialiased overflow-x-clip selection:bg-[oklch(0.54_0.19_258_/_0.15)] selection:text-[oklch(0.54_0.19_258)]">
       <Head title="Crave HRM: Platform Manajemen SDM, Pajak PPh 21 TER 2024 dan Payroll Indonesia" />
 
-      {/* =========================================================================
-          FIXED VIEWPORT GRADUAL BLUR OVERLAYS (TOP & BOTTOM)
-          Progressive frosted glass blur pinned to the top and bottom edges of the viewport
-      ========================================================================= */}
-      <GradualBlur
-        target="page"
-        position="top"
-        height="6rem"
-        strength={2}
-        layers={8}
-        curve="linear"
-        exponential={true}
-        autoHide={true}
-        zIndex={40}
-        tint="rgba(250, 250, 252, 0.65)"
-      />
-
-      <GradualBlur
-        target="page"
-        position="bottom"
-        height="6rem"
-        strength={2}
-        layers={8}
-        curve="linear"
-        exponential={true}
-        autoHide={true}
-        zIndex={40}
-        tint="rgba(250, 250, 252, 0.65)"
-      />
-
       {/* S01: FLOATING CAPSULE NAVIGATION BAR */}
       <LandingNavbar auth={auth} />
 
@@ -697,22 +666,6 @@ export default function Landing({ auth, stats = {} }) {
               </svg>
             </div>
 
-            {/* Clean Trust Indicators */}
-            <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-[12.5px] sm:text-[13px] font-medium text-[#4B5563] mb-14 relative z-20">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-[#059669]" />
-                <span>Kepatuhan PP 58/2023 & BPJS</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-[#059669]" />
-                <span>Isolasi Multi-Company Holding</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-[#059669]" />
-                <span>PWA Mobile & Desktop Terintegrasi</span>
-              </div>
-            </div>
-
             {/* Hero Dashboard Stage with Blue Gradient Backdrop */}
             <div className="relative w-full max-w-[1240px] mx-auto rounded-3xl overflow-hidden pt-6 sm:pt-10 px-3 sm:px-6 lg:px-8 pb-10 sm:pb-14 bg-gradient-to-b from-transparent via-[#758AFF] to-[#2E4CF1]">
               {/* Full Desktop Dashboard Preview matching the real app UI */}
@@ -762,7 +715,7 @@ export default function Landing({ auth, stats = {} }) {
         </section>
 
         {/* S04: BENTO GRID FEATURE SECTION + BLUE KPI BANNER */}
-        <section id="fitur" className="w-full py-20 px-4 sm:px-6 bg-[#FBFBFB] scroll-mt-20 sm:scroll-mt-24">
+        <section id="fitur" className="landing-section-opt w-full py-20 px-4 sm:px-6 bg-[#FBFBFB] scroll-mt-20 sm:scroll-mt-24">
           <div className="max-w-[1240px] mx-auto">
             {/* Section Header */}
             <div className="flex flex-col items-center text-center mb-14">
@@ -919,7 +872,7 @@ export default function Landing({ auth, stats = {} }) {
         </section>
 
         {/* S05: VISIBILITY / COMPLIANCE DEEP DIVE WITH REAL TEAM PHOTO */}
-        <section id="kepatuhan" className="w-full py-20 px-4 sm:px-6 bg-white scroll-mt-20 sm:scroll-mt-24">
+        <section id="kepatuhan" className="landing-section-opt w-full py-20 px-4 sm:px-6 bg-white scroll-mt-20 sm:scroll-mt-24">
           <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Column (5 cols) */}
             <div className="lg:col-span-5 pr-0 lg:pr-4">
@@ -1195,7 +1148,7 @@ export default function Landing({ auth, stats = {} }) {
         </section>
 
         {/* S07: DARK FEATURES GRID */}
-        <section id="keunggulan" className="w-full px-4 sm:px-6 py-6 scroll-mt-20 sm:scroll-mt-24">
+        <section id="keunggulan" className="landing-section-opt w-full px-4 sm:px-6 py-6 scroll-mt-20 sm:scroll-mt-24">
           <div className="max-w-[1280px] mx-auto rounded-3xl bg-gradient-to-b from-[#252629] to-[#17181B] text-white py-20 px-6 sm:px-14 shadow-xl">
             {/* Header */}
             <div className="flex flex-col items-center text-center mb-16">
@@ -1386,7 +1339,7 @@ export default function Landing({ auth, stats = {} }) {
         </section>
 
         {/* S10: TESTIMONIALS WITH REAL EXECUTIVE PORTRAITS */}
-        <section id="testimoni" className="w-full py-20 px-4 sm:px-6 bg-white scroll-mt-20 sm:scroll-mt-24">
+        <section id="testimoni" className="landing-section-opt w-full py-20 px-4 sm:px-6 bg-white scroll-mt-20 sm:scroll-mt-24">
           <div className="max-w-[1240px] mx-auto">
             <div className="flex flex-col items-center text-center mb-14">
               {/* Handwriting Badge with Doodle Arrow */}
@@ -1473,7 +1426,7 @@ export default function Landing({ auth, stats = {} }) {
         </section>
 
         {/* S11: INTEGRATIONS HUB */}
-        <section id="integrasi" className="w-full py-20 px-4 sm:px-6 bg-white border-t border-[#F1F2F6] scroll-mt-20 sm:scroll-mt-24">
+        <section id="integrasi" className="landing-section-opt w-full py-20 px-4 sm:px-6 bg-white border-t border-[#F1F2F6] scroll-mt-20 sm:scroll-mt-24">
           <div className="max-w-[1240px] mx-auto flex flex-col items-center text-center">
             {/* Handwriting Badge with Doodle Arrow */}
             <div className="inline-flex items-center gap-2 mb-3 text-[oklch(0.54_0.19_258)] font-handwriting select-none">
@@ -1725,7 +1678,7 @@ export default function Landing({ auth, stats = {} }) {
         </section>
 
         {/* S12: PRICING SECTION */}
-        <section id="harga" className="w-full px-4 sm:px-6 py-8 scroll-mt-20 sm:scroll-mt-24">
+        <section id="harga" className="landing-section-opt w-full px-4 sm:px-6 py-8 scroll-mt-20 sm:scroll-mt-24">
           <div className="max-w-[1280px] mx-auto rounded-3xl bg-gradient-to-b from-[#3A59FF] via-[#4E6BFF] to-[#8396FF] py-20 px-6 sm:px-12 shadow-lg">
             <div className="flex flex-col items-center text-center mb-12">
               {/* Handwriting Badge with Doodle Arrow */}
@@ -1910,7 +1863,7 @@ export default function Landing({ auth, stats = {} }) {
         </section>
 
         {/* S13: FAQ WITH REAL HR CONSULTANT PHOTO */}
-        <section id="faq" className="w-full py-20 px-4 sm:px-6 bg-white scroll-mt-20 sm:scroll-mt-24">
+        <section id="faq" className="landing-section-opt w-full py-20 px-4 sm:px-6 bg-white scroll-mt-20 sm:scroll-mt-24">
           <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left Column (5 cols): Specialist Support Card */}
             <div className="lg:col-span-5 space-y-6">
@@ -2038,7 +1991,7 @@ export default function Landing({ auth, stats = {} }) {
         </section>
 
         {/* S14: CRAVE SERVICE CARDS */}
-        <section id="ekosistem" className="w-full py-20 px-4 sm:px-6 bg-[#FBFBFB] border-t border-[#F1F2F6] scroll-mt-20 sm:scroll-mt-24">
+        <section id="ekosistem" className="landing-section-opt w-full py-20 px-4 sm:px-6 bg-[#FBFBFB] border-t border-[#F1F2F6] scroll-mt-20 sm:scroll-mt-24">
           <div className="max-w-[1240px] mx-auto">
             <div className="flex flex-col items-center text-center mb-12">
               {/* Handwriting Badge with Doodle Arrow */}
@@ -2113,7 +2066,7 @@ export default function Landing({ auth, stats = {} }) {
         </section>
 
         {/* S14B: ABOUT / TIM KAMI SECTION */}
-        <section id="about" className="w-full py-20 px-4 sm:px-6 bg-white border-t border-[#F1F2F6] scroll-mt-20 sm:scroll-mt-24">
+        <section id="about" className="landing-section-opt w-full py-20 px-4 sm:px-6 bg-white border-t border-[#F1F2F6] scroll-mt-20 sm:scroll-mt-24">
           <div className="max-w-[1240px] mx-auto">
             {/* Section Header: Handwriting Badge + Heading */}
             <div className="flex flex-col items-center text-center mb-12">

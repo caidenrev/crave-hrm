@@ -1,32 +1,17 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   motion,
   AnimatePresence,
   LayoutGroup,
-  useScroll,
-  useMotionValueEvent,
 } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { smoothScrollTo } from "@/lib/smoothScroll";
 import { Menu, X } from "lucide-react";
 
 export const Navbar = ({ children, className }) => {
-  const ref = useRef(null);
-  const { scrollY } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
   const [visible, setVisible] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    if (latest > 0) {
-      setVisible(true);
-    } else {
-      setVisible(false);
-    }
-  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,8 +23,7 @@ export const Navbar = ({ children, className }) => {
   }, []);
 
   return (
-    <motion.div
-      ref={ref}
+    <div
       className={cn("fixed inset-x-0 top-2.5 z-[100] w-full pointer-events-none px-4", className)}
     >
       {React.Children.map(children, (child) =>
@@ -47,7 +31,7 @@ export const Navbar = ({ children, className }) => {
           ? React.cloneElement(child, { visible: child.props.visible !== undefined ? child.props.visible : visible })
           : child
       )}
-    </motion.div>
+    </div>
   );
 };
 
@@ -55,7 +39,6 @@ export const NavBody = ({ children, className, visible }) => {
   return (
     <motion.div
       animate={{
-        backdropFilter: visible ? "blur(12px)" : "none",
         boxShadow: visible
           ? "0 10px 30px -10px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06)"
           : "none",
@@ -135,7 +118,6 @@ export const MobileNav = ({ children, className, visible, isOpen }) => {
   return (
     <motion.div
       animate={{
-        backdropFilter: isCard ? "blur(16px)" : "none",
         boxShadow: isCard
           ? "0 20px 45px -12px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.05)"
           : "none",

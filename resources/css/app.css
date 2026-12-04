@@ -395,11 +395,16 @@
 /* Infinite Marquee Loop for Partner & Bank Logos with Left/Right Fade */
 @keyframes marqueeScroll {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
+}
+
+.landing-section-opt {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
 }
 
 .animate-marquee-infinite {
